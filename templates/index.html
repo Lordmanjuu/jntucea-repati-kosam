@@ -10,7 +10,7 @@
 <meta name="keywords" content="JNTU attendance, JNTUACEA attendance, jntu attendance checker, jntua attendance, attendance percentage calculator, jntu bunk calculator">
 <meta property="og:title" content="JNTU Attendance Checker 🎓">
 <meta property="og:description" content="Check your JNTUACEA subject-wise attendance in 30 seconds!">
-<meta property="og:url" content="https://jntu-repati-kosam.onrender.com">
+<meta property="og:url" content="https://jntucea-repati-kosam.vercel.app/">
 <meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <!-- fallback for SF Pro -->
@@ -1009,7 +1009,7 @@ const $ = id => document.getElementById(id);
 const cl = p => p >= 85 ? 'safe' : p >= 75 ? 'warn' : 'danger';
 const pctColor = c => c==='safe'?'var(--green)':c==='warn'?'var(--amber)':'var(--red)';
 const need  = (p,t) => { const n=(0.75*t-p)/0.25; return n>0?Math.ceil(n):0; };
-const skip  = (p,t) => Math.max(Math.floor(p-0.75*t),0);
+const skip  = (p,t) => t > 0 ? Math.max(Math.floor((4*p-3*t)/3),0) : 0;
 
 function getRoast(pct) {
   const pool = pct>=90?ROASTS.safe_high : pct>=75?ROASTS.safe : pct>=65?ROASTS.warn : ROASTS.danger;
@@ -1173,7 +1173,7 @@ function buildDashboard(d) {
   $('s-present').textContent = d.present;
   $('s-absent').textContent  = d.total - d.present;
   $('s-skip').textContent    = skipAll;
-  const avgPct = Math.round(d.subjects.reduce((a,s)=>a+s.percent,0)/d.subjects.length);
+  const avgPct = d.subjects.length ? Math.round(d.subjects.reduce((a,s)=>a+s.percent,0)/d.subjects.length) : 0;
   $('s-avg').textContent     = avgPct + '%';
 
   // Analysis
